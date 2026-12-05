@@ -1,458 +1,867 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seshadri Naidu Vangapandu | Cloud &amp; DevOps Engineer / SRE</title>
-<meta name="description" content="Cloud and DevOps engineer with production experience in CI/CD, Kubernetes, Terraform, GCP, and Prometheus/Grafana observability.">
-<meta name="theme-color" content="#1f3864">
-<meta property="og:title" content="Seshadri Naidu Vangapandu | Cloud &amp; DevOps Engineer / SRE">
-<meta property="og:description" content="Kubernetes, Terraform, AWS/GCP, CI/CD, and Prometheus/Grafana observability.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3864'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='800' text-anchor='middle' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
-<style>
-  :root{
-    --bg:#f6f5f1;
-    --paper:#fffefa;
-    --ink:#15171b;
-    --muted:#5b6068;
-    --line:#d8d5cc;
-    --navy:#1f3864;
-    --navy-soft:#e8edf6;
-    --green:#0d6b52;
-    --green-soft:#e3f0eb;
-    --amber:#8a5a00;
-    --radius:10px;
-    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-    --serif:ui-serif,Georgia,"Times New Roman",serif;
-    --max:1120px;
-    --pad:clamp(18px,4vw,40px);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
-    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}
-  a:hover{text-decoration-thickness:2px}
-  img{max-width:100%}
-  .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-  .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:99}
-  .skip:focus{left:8px}
-  :focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seshadri Naidu Vangapandu | Portfolio</title>
+  <meta name="description" content="Cloud and DevOps Engineer with production experience in CI/CD, Kubernetes, Terraform, GCP, and Prometheus/Grafana observability.">
+  <meta property="og:title" content="Seshadri Naidu Vangapandu | Portfolio">
+  <meta property="og:description" content="Cloud and DevOps Engineer: Kubernetes, Terraform, AWS/GCP, CI/CD, and Prometheus/Grafana observability.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0284c7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23232946'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='800' text-anchor='middle' fill='%230babe5'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0369a1;
+      --primary-bright: #0babe5;
+      --secondary: #232946;
+      --bg: #f9f9f9;
+      --text: #232946;
+      --muted: #4b5563;
+      --card-bg: #ffffff;
+      --pill-bg: #232946;
+      --pill-text: #7dd3fc;
+      --shadow: rgba(0, 0, 0, 0.08);
+      --border: rgba(35, 41, 70, 0.08);
+    }
 
-  /* header */
-  .site-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
-  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em}
-  .mark span{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-  .nav{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font-size:13.5px}
-  .nav a{color:var(--muted);text-decoration:none;padding:6px 0;white-space:nowrap}
-  .nav a:hover{color:var(--ink);text-decoration:underline}
-  .nav .cta{background:var(--navy);color:#fff;padding:9px 14px;border-radius:7px;font-weight:600}
-  .nav .cta:hover{text-decoration:none;opacity:.92}
-  .nav .studio{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em}
-  .studio-short{display:none}
-  @media (max-width:760px){
-    .nav a:not(.cta):not(.studio){display:none}
-    .site-head .wrap{min-height:58px}
-  }
+    [data-theme="dark"] {
+      --primary: #38bdf8;
+      --primary-bright: #22d3ee;
+      --secondary: #e2e8f0;
+      --bg: #121212;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --card-bg: #1e1e1e;
+      --pill-bg: #0f172a;
+      --pill-text: #38bdf8;
+      --shadow: rgba(0, 0, 0, 0.35);
+      --border: rgba(255, 255, 255, 0.08);
+    }
 
-  /* hero */
-  .hero{padding:clamp(46px,7vw,86px) 0 clamp(30px,4vw,48px)}
-  .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px}
-  .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--green);background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 22%,transparent);padding:5px 9px;border-radius:999px}
-  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 16%,transparent)}
-  .eyebrow .loc{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.03em}
-  h1{
-    margin:0;max-width:19ch;font-family:var(--serif);font-weight:500;
-    font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;
-  }
-  h1 em{font-style:normal;color:var(--navy)}
-  .role{
-    margin:26px 0 0;max-width:70ch;font-size:clamp(15px,1.6vw,18px);
-    color:var(--muted);line-height:1.55;
-  }
-  .role strong{color:var(--ink);font-weight:650}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 17px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--paper)}
-  .btn:hover{text-decoration:none;border-color:var(--ink)}
-  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .btn.primary:hover{opacity:.9}
-  .btn svg{width:15px;height:15px;flex:none}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-  /* proof strip */
-  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:clamp(34px,5vw,54px)}
-  .proof div{background:var(--paper);padding:20px 22px}
-  .proof b{display:block;font-family:var(--serif);font-size:clamp(27px,3.4vw,38px);line-height:1;letter-spacing:-.03em;color:var(--navy)}
-  .proof span{display:block;margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--muted);max-width:24ch}
-  @media (max-width:640px){.proof{grid-template-columns:1fr}.proof div{display:grid;grid-template-columns:84px 1fr;align-items:baseline;gap:12px}.proof span{margin-top:0}}
+    html {
+      scroll-behavior: smooth;
+    }
 
-  /* sections */
-  section{padding:clamp(38px,6vw,70px) 0;border-top:1px solid var(--line)}
-  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:30px}
-  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
-  h2{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:6px 0 0}
-  .section-head p{margin:0;max-width:36ch;font-size:13.5px;color:var(--muted);text-align:right}
-  .tight-22{margin-bottom:22px}.tight-18{margin-bottom:18px}
-  @media (max-width:640px){.section-head{display:block}.section-head p{text-align:left;margin-top:10px}}
+    body {
+      font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      transition: background-color 0.3s, color 0.3s;
+    }
 
-  /* selected work */
-  .work{display:grid;gap:16px}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,30px)}
-  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
-  .card h3{margin:0;font-size:clamp(19px,2.2vw,24px);letter-spacing:-.015em;line-height:1.2}
-  .card .kind{display:block;margin-top:5px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--navy)}
-  .tag{flex:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px;white-space:nowrap}
-  .card p{margin:16px 0 0;color:#33373d;font-size:14.5px;line-height:1.62;max-width:78ch}
-  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;list-style:none;padding:0}
-  .stack li{font-family:var(--mono);font-size:11px;color:#3d434b;background:#efeee9;border-radius:5px;padding:3px 7px}
-  .card-foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13px}
-  .card-foot .outcome{color:var(--muted)}
-  .card-foot a{font-weight:600;white-space:nowrap}
-  .also{margin-top:18px;font-size:13.5px;color:var(--muted)}
-  .also strong{color:var(--ink)}
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
 
-  /* experience */
-  .jobs{display:grid;gap:0}
-  .job{display:grid;grid-template-columns:190px 1fr;gap:clamp(18px,4vw,46px);padding:26px 0;border-top:1px solid var(--line)}
-  .job:first-child{border-top:0;padding-top:0}
-  .job:last-child{padding-bottom:0}
-  .job .when{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em;padding-top:3px}
-  .job h3{margin:0;font-size:19px;letter-spacing:-.01em}
-  .job .where{margin:3px 0 0;font-size:13.5px;color:var(--navy);font-weight:600}
-  .job ul{margin:14px 0 0;padding-left:18px;color:#33373d;font-size:14.5px}
-  .job li{margin:7px 0;padding-left:2px}
-  .job li::marker{color:var(--navy)}
-  @media (max-width:640px){.job{grid-template-columns:1fr;gap:8px}.job .when{order:2;padding-top:10px}}
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--secondary);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      z-index: 1100;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
 
-  /* skills */
-  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 34px}
-  .skill{border-top:1px solid var(--line);padding-top:12px}
-  .skill dt{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin-bottom:6px}
-  .skill dd{margin:0;font-size:14px;color:#33373d;line-height:1.6}
-  @media (max-width:700px){.skills{grid-template-columns:1fr}}
+    .skip-link:focus {
+      left: 12px;
+    }
 
-  /* education + writing */
-  .two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px)}
-  .edu h3{margin:0;font-size:17px}
-  .edu p{margin:4px 0 0;font-size:14px;color:var(--muted)}
-  .edu .cgpa{color:var(--ink);font-weight:600}
-  .certs{margin:18px 0 0;padding:0;list-style:none;font-size:13.5px;color:#33373d}
-  .certs li{padding:6px 0;border-top:1px solid var(--line)}
-  .writing p{margin:0;color:#33373d;font-size:14.5px}
-  .writing .links{margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:14px}
-  @media (max-width:700px){.two-col{grid-template-columns:1fr}}
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
 
-  /* contact */
-  .contact{border-top:1px solid var(--line);background:var(--ink);color:#f4f2ec;padding:clamp(44px,7vw,80px) 0}
-  .contact .kicker{color:#a8adb6}
-  .contact h2{color:#fff;max-width:18ch}
-  .contact p{color:#b9bdc4;max-width:56ch;margin:16px 0 0}
-  .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin-top:30px;max-width:760px}
-  .contact-grid a{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f4f2ec;text-decoration:none;border-top:1px solid #3a3d43;padding:13px 0;font-size:14px}
-  .contact-grid a span{font-family:var(--mono);font-size:11px;color:#a8adb6;letter-spacing:.05em;text-transform:uppercase}
-  .contact-grid a:hover{color:#fff;border-color:#8b9098}
-  @media (max-width:560px){.contact-grid{grid-template-columns:1fr}}
+    /* Header & Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--card-bg);
+      box-shadow: 0 2px 10px var(--shadow);
+      z-index: 1000;
+      padding: 1rem;
+    }
 
-  /* footer */
-  .site-foot{padding:22px 0;background:var(--ink);color:#8f949c;font-size:12px;border-top:1px solid #2c2f34}
-  .site-foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
-  .badge{height:20px;width:auto;vertical-align:middle;filter:grayscale(1) brightness(1.9)}
-  .site-foot a{color:#c7cacf}
-  .foot-links{display:flex;flex-wrap:wrap;gap:16px}
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
 
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  @media print{
-    .site-head,.hero-actions,.contact,.site-foot,.badge{display:none!important}
-    body{background:#fff;color:#000}
-    section{padding:18px 0;break-inside:avoid}
-    .card,.proof{border-color:#bbb;box-shadow:none}
-  }
-</style>
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--secondary);
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--primary-bright);
+    }
+
+    /* Hero Section */
+    #hero {
+      text-align: center;
+      padding-top: 8.5rem;
+    }
+
+    #hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .description {
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0b1120;
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px var(--shadow);
+    }
+
+    [data-theme="dark"] .btn-primary:hover,
+    [data-theme="dark"] .btn-secondary:hover {
+      background: var(--primary-bright);
+      border-color: var(--primary-bright);
+      color: #0b1120;
+    }
+
+    /* About */
+    #about p {
+      max-width: 78ch;
+      color: var(--text);
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .skill-card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 10px var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .skill-card h3 {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 1.2rem;
+      color: var(--primary);
+      gap: 0.55rem;
+    }
+
+    .skill-card h3 svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-pill {
+      display: inline-block;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      padding: 0.38em 1em;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 2px 6px var(--shadow);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .skill-pill:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .skill-pill:hover {
+      color: #0b1120;
+    }
+
+    /* Cards (Experience, Projects, Education, Certifications) */
+    .card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 10px var(--shadow);
+      margin-bottom: 1.75rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px var(--shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .role {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .role:first-of-type {
+      margin-top: 0.75rem;
+    }
+
+    .role h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .card .period {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card ul {
+      margin: 0.75rem 0;
+      padding-left: 1.5rem;
+    }
+
+    .card li {
+      margin-bottom: 0.4rem;
+    }
+
+    .card .technologies {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 0.75rem;
+    }
+
+    .gpa {
+      font-weight: 600;
+      margin-top: 0.35rem;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 0.9rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Section */
+    #contact {
+      text-align: center;
+    }
+
+    #contact p {
+      color: var(--muted);
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .contact-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .contact-links a:hover {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-meta {
+      margin-top: 0.75rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-meta a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .badge {
+      height: 20px;
+      width: auto;
+      vertical-align: middle;
+    }
+
+    /* Theme Toggle */
+    #theme-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--secondary);
+      color: #ffffff;
+      border: 2px solid var(--primary-bright);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: transform 0.3s;
+      z-index: 1000;
+    }
+
+    #theme-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    #theme-toggle .sun {
+      display: none;
+    }
+
+    [data-theme="dark"] #theme-toggle .sun {
+      display: block;
+    }
+
+    [data-theme="dark"] #theme-toggle .moon {
+      display: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      main {
+        padding: 0 1.25rem;
+      }
+
+      nav {
+        gap: 0.75rem 1rem;
+      }
+
+      section {
+        padding: 3.5rem 0;
+      }
+
+      #hero {
+        padding-top: 9.5rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+  <a class="skip-link" href="#hero">Skip to content</a>
 
-<header class="site-head">
-  <div class="wrap">
-    <a class="mark" href="#top">Seshadri Naidu Vangapandu <span>Cloud / DevOps / SRE</span></a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
+  <header>
+    <nav aria-label="Primary">
+      <a href="#about">About</a>
       <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
-      <a class="studio" href="studio.html"><span class="studio-full">Interactive studio</span><span class="studio-short">Studio</span></a>
-      <a class="cta" href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+      <a href="studio.html">3D Studio</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main id="main">
-  <div class="hero wrap" id="top">
-    <div class="eyebrow">
-      <span class="status">Open to Cloud, DevOps &amp; SRE roles</span>
-      <span class="loc">Visakhapatnam, India · Remote-friendly</span>
-    </div>
-    <h1>Cloud infrastructure, CI/CD, and <em>reliable systems.</em></h1>
-    <p class="role">
-      <strong>Cloud &amp; DevOps Engineer:</strong> Kubernetes, Terraform, AWS, GCP, CI/CD, and observability.
-      Production experience automating deployments, running ML and NLP workloads on GCP, and building
-      Prometheus and Grafana monitoring that reduced MTTR by 50%.
-    </p>
-    <div class="hero-actions">
-      <a class="btn primary" href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" target="_blank" rel="noopener">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        Download resume
-      </a>
-      <a class="btn" href="mailto:seshuvangapandu@gmail.com">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        seshuvangapandu@gmail.com
-      </a>
-    </div>
-
-    <div class="proof" role="group" aria-label="Selected outcomes">
-      <div><b>45%</b><span>faster deployments from GitHub Actions and Docker CI/CD pipelines</span></div>
-      <div><b>50%</b><span>lower MTTR with Prometheus and Grafana monitoring and alerting</span></div>
-      <div><b>5</b><span>services deployed on Kubernetes with probes, Terraform and dashboards</span></div>
-    </div>
-  </div>
-
-  <section id="work">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Selected work</p>
-          <h2>Projects</h2>
-        </div>
-        <p>Four builds across Kubernetes, CI/CD, ML inference, and Linux server automation.</p>
-      </div>
-
-      <div class="work">
-        <article class="card">
-          <div class="card-top">
-            <div>
-              <h3>RetrieverAPI</h3>
-              <span class="kind">Kubernetes observability platform</span>
-            </div>
-            <a class="tag" href="https://github.com/Seshadri724/RetrieverAPI-Production-style-RAG-platform-on-Kubernetes" target="_blank" rel="noopener">Flagship · Repo</a>
-          </div>
-          <p>
-            A five-service Python retrieval platform running on a local <code>kind</code> Kubernetes cluster.
-            Docker images, health and readiness probes, and Terraform modules define the environment.
-            Prometheus scrapes every service every 15 seconds; Grafana dashboards track service health,
-            latency, and LLM metrics. Local Ollama (Qwen2.5:3B) serves live inference through a Jenkins
-            build, deploy, and smoke-check pipeline.
-          </p>
-          <ul class="stack">
-            <li>Kubernetes</li><li>Terraform</li><li>Jenkins</li><li>Prometheus</li><li>Grafana</li><li>Ollama</li>
-          </ul>
-          <div class="card-foot">
-            <span class="outcome">Probes · dashboards · one-command local deploy</span>
-            <a href="https://github.com/Seshadri724/RetrieverAPI-Production-style-RAG-platform-on-Kubernetes" target="_blank" rel="noopener">View code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div>
-              <h3>Blaze vs Bedrock</h3>
-              <span class="kind">WebRTC game · CI/CD</span>
-            </div>
-            <a class="tag" href="https://github.com/Seshadri724/Goooooooal" target="_blank" rel="noopener">Public repo</a>
-          </div>
-          <p>
-            1v1 online gameplay over WebRTC streaming with a Node.js WebSocket relay. GitHub Actions runs
-            automated tests, dependency audits, Docker builds, Trivy scans, and smoke tests. Deployment is
-            CI-gated with versioned health checks, Prometheus metrics, and WebSocket safeguards.
-          </p>
-          <ul class="stack">
-            <li>WebRTC</li><li>Node.js</li><li>Docker</li><li>GitHub Actions</li><li>Trivy</li><li>Prometheus</li>
-          </ul>
-          <div class="card-foot">
-            <span class="outcome">Scanned builds · smoke tests · gated releases</span>
-            <a href="https://github.com/Seshadri724/Goooooooal" target="_blank" rel="noopener">View code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div>
-              <h3>AutoScale-ML</h3>
-              <span class="kind">Containerized ML inference</span>
-            </div>
-            <a class="tag" href="https://github.com/Seshadri724/AutoScale-ML" target="_blank" rel="noopener">Public repo</a>
-          </div>
-          <p>
-            A Django and MySQL inference platform orchestrated with Docker Compose, cutting environment setup
-            time by 80%. A live Chart.js dashboard tracks requests per second, latency percentiles, and error
-            rates, backed by Grafana monitoring.
-          </p>
-          <ul class="stack">
-            <li>Django</li><li>MySQL</li><li>Docker Compose</li><li>Grafana</li><li>Chart.js</li>
-          </ul>
-          <div class="card-foot">
-            <span class="outcome">80% faster environment setup</span>
-            <a href="https://github.com/Seshadri724/AutoScale-ML" target="_blank" rel="noopener">View code</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div>
-              <h3>Automated Linux Server Configuration</h3>
-              <span class="kind">Infrastructure as Code · Linux hardening</span>
-            </div>
-            <a class="tag" href="https://github.com/Seshadri724/Automated-Linux-Server-Configuration" target="_blank" rel="noopener">Public repo</a>
-          </div>
-          <p>
-            Provisioning and hardening toolkit for Ubuntu servers with both modular Ansible roles
-            (<code>common</code>, <code>user_config</code>, <code>security</code>) and a standalone Bash
-            bootstrap script. Automates non-root <code>sudo</code> user setup, SSH key-only hardening, UFW
-            firewall rules, security updates, and post-setup verification checks.
-          </p>
-          <ul class="stack">
-            <li>Ansible</li><li>Bash</li><li>Ubuntu Linux</li><li>UFW</li><li>SSH Hardening</li>
-          </ul>
-          <div class="card-foot">
-            <span class="outcome">Idempotent roles · UFW &amp; SSH checks · under 2 min setup</span>
-            <a href="https://github.com/Seshadri724/Automated-Linux-Server-Configuration" target="_blank" rel="noopener">View code</a>
-          </div>
-        </article>
-      </div>
-
-      <p class="also">
-        Also building <strong>ATS Resume Tracker</strong>, a Gemini-powered resume analysis product with
-        10+ active users, and <strong>Data-Agnostic-Agent</strong>, a Gemini 2.0 Flash analysis platform.
-        <a href="https://github.com/Seshadri724" target="_blank" rel="noopener">More on GitHub</a>.
+  <main>
+    <section id="hero">
+      <h1>Seshadri Naidu Vangapandu</h1>
+      <p class="subtitle">Cloud &amp; DevOps Engineer | Kubernetes, Terraform, CI/CD &amp; SRE</p>
+      <p class="description">
+        Visakhapatnam, India (Remote-friendly). Production experience automating CI/CD deployments, running ML and NLP
+        workloads on GCP, and building Prometheus and Grafana monitoring that cut MTTR by 50%.
       </p>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Experience</p>
-          <h2>Work history</h2>
-        </div>
-        <p>Cloud and DevOps engineering at Carivix AI, and SRE/DevOps training at mthree.</p>
+      <div class="cta-buttons">
+        <a href="#projects" class="btn-primary">View My Projects</a>
+        <a href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" class="btn-secondary" target="_blank" rel="noopener noreferrer">Download Resume</a>
+        <a href="studio.html" class="btn-secondary">Interactive Studio</a>
       </div>
+    </section>
 
-      <div class="jobs">
-        <article class="job">
-          <div class="when">Jan 2026 to Oct 2026</div>
-          <div>
-            <h3>Cloud &amp; DevOps Engineer</h3>
-            <p class="where">Carivix AI</p>
-            <ul>
-              <li>Built GitHub Actions and Docker CI/CD pipelines, cutting deployment time by 45% and removing manual deployment errors.</li>
-              <li>Deployed ML and full-stack NLP applications on Google Cloud Platform (GCP) for scalable, consistent production releases.</li>
-              <li>Implemented Prometheus and Grafana monitoring and alerting, reducing MTTR for critical incidents by 50%.</li>
-              <li>Designed CI/CD pipelines and GCP cloud architecture across multiple projects.</li>
-            </ul>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        I'm a B.Tech Computer Science graduate from GITAM University (8.76 CGPA) working in Cloud, DevOps, and Site
+        Reliability Engineering. At Carivix AI, I built GitHub Actions and Docker pipelines that cut deployment time by
+        45%, deployed ML and NLP workloads on Google Cloud Platform, and set up Prometheus and Grafana alerting that
+        reduced MTTR by 50%. Previously, I trained and interned at mthree in SRE/DevOps and AI/ML.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            Cloud &amp; Infrastructure
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-pill">AWS</span>
+            <span class="skill-pill">GCP</span>
+            <span class="skill-pill">Terraform</span>
+            <span class="skill-pill">Ansible</span>
+            <span class="skill-pill">Linux</span>
           </div>
-        </article>
-
-        <article class="job">
-          <div class="when">Mar 2025 to Sep 2025</div>
-          <div>
-            <h3>SRE / DevOps Intern</h3>
-            <p class="where">mthree</p>
-            <ul>
-              <li>Completed 40+ hours of hands-on Linux system administration and CI/CD training with Jenkins and Docker.</li>
-              <li>Automated common operational tasks with Bash, reducing manual work by 40%.</li>
-              <li>Set up Prometheus and Grafana for real-time monitoring and identified 3+ performance anomalies in test scenarios.</li>
-              <li>Integrated external APIs, improving system interoperability and response times by 20%.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Skills</p>
-          <h2>Technical Skills</h2>
         </div>
-        <p>Tools and technologies across cloud infrastructure, CI/CD, observability, and backend development.</p>
+
+        <div class="skill-card">
+          <h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+            Containers &amp; CI/CD
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">Docker Compose</span>
+            <span class="skill-pill">Kubernetes</span>
+            <span class="skill-pill">GitHub Actions</span>
+            <span class="skill-pill">Jenkins</span>
+            <span class="skill-pill">Trivy</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            Observability &amp; SRE
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-pill">Prometheus</span>
+            <span class="skill-pill">Grafana</span>
+            <span class="skill-pill">Alerting</span>
+            <span class="skill-pill">Health Probes</span>
+            <span class="skill-pill">Root-Cause Analysis</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Languages &amp; Frameworks
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">Django</span>
+            <span class="skill-pill">HTML</span>
+            <span class="skill-pill">CSS</span>
+            <span class="skill-pill">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            Databases &amp; AI/ML
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-pill">MySQL</span>
+            <span class="skill-pill">Machine Learning</span>
+            <span class="skill-pill">Scikit-learn</span>
+            <span class="skill-pill">XGBoost</span>
+            <span class="skill-pill">Google Gemini</span>
+            <span class="skill-pill">Ollama</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            Scripting &amp; Tools
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-pill">Bash</span>
+            <span class="skill-pill">Shell Scripting</span>
+            <span class="skill-pill">Git &amp; GitHub</span>
+            <span class="skill-pill">UFW &amp; SSH</span>
+            <span class="skill-pill">VS Code</span>
+            <span class="skill-pill">PyCharm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="card">
+        <h3>Carivix AI</h3>
+        <p class="period">Jan 2026 to Oct 2026</p>
+        <div class="role">
+          <h4>Cloud &amp; DevOps Engineer</h4>
+          <ul>
+            <li>Built GitHub Actions and Docker CI/CD pipelines, cutting deployment time by 45% and removing manual deployment errors.</li>
+            <li>Deployed ML and full-stack NLP applications on Google Cloud Platform (GCP) for scalable, consistent production releases.</li>
+            <li>Implemented Prometheus and Grafana monitoring and alerting, reducing MTTR for critical incidents by 50%.</li>
+            <li>Designed CI/CD pipelines and GCP cloud architecture across multiple projects.</li>
+          </ul>
+          <p class="technologies">Technologies: GitHub Actions, Docker, GCP, Prometheus, Grafana</p>
+        </div>
       </div>
 
-      <dl class="skills">
-        <div class="skill"><dt>Cloud &amp; infrastructure</dt><dd>AWS, GCP, Terraform, Ansible, Linux</dd></div>
-        <div class="skill"><dt>Containers &amp; orchestration</dt><dd>Docker, Docker Compose, Kubernetes (kind), health/readiness probes</dd></div>
-        <div class="skill"><dt>CI/CD &amp; automation</dt><dd>GitHub Actions, Jenkins, Bash, Git, GitHub, Trivy</dd></div>
-        <div class="skill"><dt>Observability</dt><dd>Prometheus, Grafana, dashboards, alerting, MTTR reduction</dd></div>
-        <div class="skill"><dt>Languages &amp; data</dt><dd>Python, Java, MySQL, JavaScript, HTML/CSS</dd></div>
-        <div class="skill"><dt>Practices</dt><dd>Infrastructure as code, monitoring, incident response, root-cause analysis</dd></div>
-      </dl>
-    </div>
-  </section>
+      <div class="card">
+        <h3>mthree</h3>
+        <p class="period">Mar 2025 to Sep 2025</p>
+        <div class="role">
+          <h4>SRE / DevOps Intern</h4>
+          <p class="period">Mar 2025 to Sep 2025</p>
+          <ul>
+            <li>Completed 40+ hours of hands-on Linux system administration and CI/CD training with Jenkins and Docker.</li>
+            <li>Automated common operational tasks with Bash, reducing manual work by 40%.</li>
+            <li>Set up Prometheus and Grafana for real-time monitoring and identified 3+ performance anomalies in test scenarios.</li>
+            <li>Integrated external APIs, improving system interoperability and response times by 20%.</li>
+          </ul>
+          <p class="technologies">Technologies: Jenkins, Docker, Bash, Prometheus, Grafana</p>
+        </div>
 
-  <section id="education">
-    <div class="wrap two-col">
-      <div class="edu">
-        <p class="kicker">Education &amp; certifications</p>
-        <h2 class="tight-22">Education</h2>
-        <h3>B.Tech in Computer Science and Engineering</h3>
-        <p>GITAM University, Visakhapatnam (Sep 2020 to May 2024)</p>
-        <p class="cgpa">CGPA 8.76 / 10</p>
-        <ul class="certs">
+        <div class="role">
+          <h4>AI/ML Trainee</h4>
+          <p class="period">2025</p>
+          <ul>
+            <li>Built AI and machine learning models in Python with cloud tooling, covering data processing, model development, and technology integration use cases.</li>
+          </ul>
+          <p class="technologies">Technologies: Python, Machine Learning, Cloud</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <div class="card">
+        <h3>RetrieverAPI</h3>
+        <p class="period">Kubernetes Observability Platform</p>
+        <p>Five-service Python retrieval platform running on a local <code>kind</code> Kubernetes cluster with Terraform modules and Jenkins CI/CD.</p>
+        <ul>
+          <li>Configured Docker images, health and readiness probes, and 15-second Prometheus scraping across all services.</li>
+          <li>Built Grafana dashboards for service health, latency, and LLM metrics alongside live Ollama (Qwen2.5:3B) inference.</li>
+        </ul>
+        <p class="technologies">Technologies: Kubernetes, Terraform, Jenkins, Prometheus, Grafana, Ollama</p>
+        <a href="https://github.com/Seshadri724/RetrieverAPI-Production-style-RAG-platform-on-Kubernetes" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+
+      <div class="card">
+        <h3>Blaze vs Bedrock</h3>
+        <p class="period">WebRTC Game &amp; CI/CD</p>
+        <p>1v1 online gameplay over WebRTC streaming with a Node.js WebSocket relay and CI-gated releases.</p>
+        <ul>
+          <li>Automated tests, dependency audits, Docker builds, Trivy vulnerability scans, and smoke tests via GitHub Actions.</li>
+          <li>Added versioned health checks, Prometheus metrics, and WebSocket safeguards.</li>
+        </ul>
+        <p class="technologies">Technologies: WebRTC, Node.js, Docker, GitHub Actions, Trivy, Prometheus</p>
+        <a href="https://github.com/Seshadri724/Goooooooal" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+
+      <div class="card">
+        <h3>AutoScale-ML</h3>
+        <p class="period">Apr 2025 to May 2025</p>
+        <p>Containerized Django and MySQL ML inference platform orchestrated with Docker Compose.</p>
+        <ul>
+          <li>Cut environment setup time by 80% with reproducible container configuration.</li>
+          <li>Built a live Chart.js dashboard tracking requests per second, latency percentiles, and error rates, backed by Grafana.</li>
+        </ul>
+        <p class="technologies">Technologies: Django, MySQL, Docker Compose, Grafana, Chart.js</p>
+        <a href="https://github.com/Seshadri724/AutoScale-ML" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+
+      <div class="card">
+        <h3>Automated Linux Server Configuration</h3>
+        <p class="period">Infrastructure as Code &amp; Linux Hardening</p>
+        <p>Ubuntu server provisioning and hardening toolkit using modular Ansible roles and a standalone Bash bootstrap script.</p>
+        <ul>
+          <li>Automates non-root <code>sudo</code> user creation, SSH key-only hardening, UFW firewall rules, and security updates.</li>
+          <li>Includes a verification script to check user permissions, SSH settings, UFW status, and installed tools.</li>
+        </ul>
+        <p class="technologies">Technologies: Ansible, Bash, Ubuntu Linux, UFW, SSH Hardening</p>
+        <a href="https://github.com/Seshadri724/Automated-Linux-Server-Configuration" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+
+      <div class="card">
+        <h3>Data Agnostic Analyst</h3>
+        <p class="period">Sep 2025</p>
+        <p>AI-powered data analysis platform built with Google Gemini 2.0 Flash for automated cleaning, validation, and confidence scoring.</p>
+        <ul>
+          <li>Generates structured dataset insights with statistical cross-validation to detect hallucinations.</li>
+        </ul>
+        <p class="technologies">Technologies: Google Gemini 2.0 Flash, Python</p>
+        <a href="https://github.com/Seshadri724/Data-Agnostic-Agent" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+
+      <div class="card">
+        <h3>California Housing Regression (MLOps)</h3>
+        <p class="period">Aug 2025</p>
+        <p>End-to-end MLOps pipeline for median housing price prediction covering preprocessing, training, validation, and deployment.</p>
+        <p class="technologies">Technologies: Python, Scikit-learn, MLOps</p>
+        <a href="https://github.com/Seshadri724/MLops-House-Prediction" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+
+      <div class="card">
+        <h3>ATS Resume Tracker</h3>
+        <p class="period">Jul 2024 to Aug 2024</p>
+        <p>Web application powered by Google Gemini that helps job seekers analyze and improve resumes against ATS criteria.</p>
+        <ul>
+          <li>Used by 10+ active users.</li>
+        </ul>
+        <p class="technologies">Technologies: Gemini AI, Python</p>
+        <a href="https://github.com/Seshadri724/ATS-Resume-Checker.git" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+
+      <div class="card">
+        <h3>Insurance Fraud Detection</h3>
+        <p class="period">Feb 2024 to Apr 2024</p>
+        <p>Benchmarked ensemble classifiers for insurance fraud detection, reaching 92% accuracy with Random Forest and XGBoost.</p>
+        <p class="technologies">Technologies: Python, Scikit-learn, XGBoost, Pandas</p>
+        <a href="https://github.com/Seshadri724/ML-Fraud-Detection.git" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="card">
+        <h3>Bachelor of Technology in Computer Science and Engineering</h3>
+        <p>GITAM University, Visakhapatnam | Sep 2020 to May 2024</p>
+        <p class="gpa">CGPA: 8.76 / 10</p>
+      </div>
+      <div class="card">
+        <h3>Board of Intermediate Education</h3>
+        <p>Sri Chaitanya Junior College | Jun 2018 to May 2020</p>
+        <p class="gpa">CGPA: 9.57 / 10</p>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <div class="card">
+        <ul>
           <li>IBM Applied DevOps Engineering (IBM)</li>
           <li>Networking Basics (Cisco Networking Academy)</li>
           <li>Database Management Essentials (University of Colorado, Coursera)</li>
           <li>Python for Data Science, AI &amp; Development (IBM, Coursera)</li>
+          <li>TCS iON Career Edge: Young Professional (TCS)</li>
         </ul>
       </div>
+    </section>
 
-      <div class="writing" id="writing">
-        <p class="kicker">Links</p>
-        <h2 class="tight-18">Repositories &amp; Updates</h2>
-        <p>
-          Source code, setup documentation, and project updates across my recent engineering builds.
-        </p>
-        <div class="links">
-          <a href="https://github.com/Seshadri724/AutoScale-ML" target="_blank" rel="noopener">AutoScale-ML · Docker, metrics, dashboards →</a>
-          <a href="https://github.com/Seshadri724/Data-Agnostic-Agent" target="_blank" rel="noopener">Data-Agnostic-Agent · Gemini analysis pipeline →</a>
-          <a href="https://www.linkedin.com/in/seshadri-naidu-vangapandu" target="_blank" rel="noopener">Short posts on LinkedIn →</a>
-        </div>
+    <section id="contact">
+      <h2>Get In Touch</h2>
+      <p>I'm open to Cloud, DevOps, and SRE roles. Reach out by email, phone, or LinkedIn.</p>
+      <div class="contact-links">
+        <a href="mailto:seshuvangapandu@gmail.com">seshuvangapandu@gmail.com</a>
+        <a href="tel:+919493263062">+91 94932 63062</a>
+        <a href="https://www.linkedin.com/in/seshadri-naidu-vangapandu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Seshadri724" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume PDF</a>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <p class="kicker">Contact</p>
-      <h2>Get in touch</h2>
-      <p>
-        I'm open to Cloud, DevOps, and SRE roles. Reach out by email, phone, or LinkedIn and I'll reply soon.
-      </p>
-      <div class="contact-grid">
-        <a href="mailto:seshuvangapandu@gmail.com"><span>Email</span>seshuvangapandu@gmail.com</a>
-        <a href="tel:+919493263062"><span>Phone</span>+91&nbsp;94932&nbsp;63062</a>
-        <a href="https://www.linkedin.com/in/seshadri-naidu-vangapandu" target="_blank" rel="noopener"><span>LinkedIn</span>seshadri-naidu-vangapandu</a>
-        <a href="https://github.com/Seshadri724" target="_blank" rel="noopener"><span>GitHub</span>github.com/Seshadri724</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <span>© 2026 Seshadri Naidu Vangapandu</span>
-    <span class="foot-links">
-      <a href="https://github.com/Seshadri724/MyPortfolio/actions/workflows/portfolio.yml" target="_blank" rel="noopener" aria-label="GitHub Actions workflow status">
+  <footer>
+    <p>© <span id="year">2026</span> Seshadri Naidu Vangapandu.</p>
+    <div class="footer-meta">
+      <a href="https://github.com/Seshadri724/MyPortfolio/actions/workflows/portfolio.yml" target="_blank" rel="noopener noreferrer" aria-label="GitHub Actions workflow status">
         <img class="badge" src="https://github.com/Seshadri724/MyPortfolio/actions/workflows/portfolio.yml/badge.svg" alt="Portfolio CI status" loading="lazy" width="120" height="20">
       </a>
       <a href="studio.html">Interactive studio</a>
-      <a href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" target="_blank" rel="noopener">Resume PDF</a>
-    </span>
-  </div>
-</footer>
+      <a href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+    </div>
+  </footer>
+
+  <button id="theme-toggle" type="button" aria-label="Toggle dark mode">
+    <span class="moon" aria-hidden="true">🌙</span>
+    <span class="sun" aria-hidden="true">☀️</span>
+  </button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var themeToggle = document.getElementById('theme-toggle');
+      var prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function setInitialTheme() {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && prefersDarkScheme.matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      }
+
+      setInitialTheme();
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          var currentTheme = document.documentElement.getAttribute('data-theme');
+          var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', newTheme);
+          localStorage.setItem('theme', newTheme);
+        });
+      }
+
+      var yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+    })();
+  </script>
 </body>
 </html>

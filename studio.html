@@ -458,7 +458,7 @@ body.theme-squad #dossierDrawer{background:#15161a}
       const filterBtn = (cls, attr, key, label, on) => `<button type="button" class="${cls}" ${attr}="${key}" aria-pressed="${on}">${label}</button>`;
       const DOSSIERS = {
         engineer: () => `
-          <p class="lead">Cloud &amp; DevOps engineer at Carivix AI, formerly an SRE/DevOps intern and AI/ML trainee at mthree. I automate CI/CD with GitHub Actions, Docker and Jenkins, deploy ML workloads on GCP and AWS, and keep production honest with Prometheus and Grafana.</p>
+          <p class="lead">Cloud &amp; DevOps engineer at Carivix AI, formerly an SRE/DevOps intern and AI/ML trainee at mthree. I automate CI/CD with GitHub Actions, Docker and Jenkins, deploy ML workloads on GCP and AWS, and monitor production services with Prometheus and Grafana.</p>
           <h3 class="d-h">Experience</h3>
           <article class="proj">
             <header><h4>Cloud &amp; DevOps Engineer · Carivix AI</h4><span class="meta">Jan 2026 to Oct 2026</span></header>
@@ -493,7 +493,7 @@ body.theme-squad #dossierDrawer{background:#15161a}
           <article class="proj"><header><h4>Database Management Essentials</h4><span class="meta">University of Colorado · Coursera</span></header></article>
           <article class="proj"><header><h4>Python for Data Science, AI &amp; Development</h4><span class="meta">IBM · Coursera</span></header></article>
           <article class="proj"><header><h4>Networking Basics</h4><span class="meta">Cisco Networking Academy</span></header></article>
-          <article class="proj"><header><h4>TCS iON Career Edge – Young Professional</h4><span class="meta">TCS</span></header></article>`,
+          <article class="proj"><header><h4>TCS iON Career Edge: Young Professional</h4><span class="meta">TCS</span></header></article>`,
         artist: () => `
           <p class="lead">Every line drawn by hand: no tablet, no tracing. It started with Kid Goku in 2016 and grew into shaded Saiyans, Sharingan eyes and Smooth Criminal poses.</p>
           <div class="filters" id="artFilterBar">
@@ -520,7 +520,7 @@ body.theme-squad #dossierDrawer{background:#15161a}
               </button>`).join('')}
           </div>`,
         technologist: () => `
-          <p class="lead">Where code meets art and interactive 3D: AI-assisted workflows, local LLM infrastructure, real-time WebGL and game development automation.</p>
+          <p class="lead">Interactive 3D experiments, local LLM workflows, WebGL typography, and game CI/CD tooling.</p>
           <h3 class="d-h">Lab builds</h3>
           ${TECH_PROJECTS.map(projectRow).join('')}`
       };
@@ -541,7 +541,7 @@ body.theme-squad #dossierDrawer{background:#15161a}
           rimHex: 0x5fd4b0,
           bgGlow: 'rgba(56, 189, 248, 0.17)',
           description:
-            "I build cloud infrastructure, CI/CD and observability stacks, and ship ML workloads on GCP and AWS with Python, Docker and a lot of telemetry.",
+            "I build cloud infrastructure, CI/CD pipelines, and observability stacks, and deploy ML workloads on GCP and AWS with Python and Docker.",
           ctaLabel: "See projects",
           actionLabel: "Open terminal",
           actionToast: 'CI Pipeline Passed · 0 errors · Prometheus healthy',
@@ -619,10 +619,10 @@ body.theme-squad #dossierDrawer{background:#15161a}
           rimHex: 0xc084fc,
           bgGlow: 'rgba(168, 85, 247, 0.17)',
           description:
-            "Engineering with visual craft: Three.js typography, a Rust drawing studio, Gemini workflows and game pipeline tools.",
+            "Three.js typography, a Rust drawing studio, Gemini workflows, and game pipeline tools.",
           ctaLabel: "See lab builds",
           actionLabel: "Spin hologram",
-          actionToast: 'Holographic Core Overdrive · Spatial WebGL synced',
+          actionToast: 'Hologram burst triggered',
           stats: [{"label": "Focus", "value": "AI, 3D and CI"}, {"label": "Languages", "value": "Rust, C++, TypeScript"}, {"label": "GitHub", "value": "Seshadri724"}],
           headline: "Technologist",
           hint: "Or click the hologram.",
@@ -1957,10 +1957,10 @@ body.theme-squad #dossierDrawer{background:#15161a}
         }
         const responses = {
           help: 'Commands: <span class="text-sky-300">whoami</span>, <span class="text-sky-300">skills</span>, <span class="text-sky-300">projects</span>, <span class="text-sky-300">experience</span>, <span class="text-sky-300">resume</span>, <span class="text-sky-300">contact</span>, <span class="text-sky-300">clear</span>',
-          whoami: 'Seshadri Naidu Vangapandu (Seshu) — B.Tech CSE (GITAM, 8.76 CGPA) · Cloud &amp; DevOps at Carivix AI · AI/ML &amp; Creative Tech.',
+          whoami: 'Seshadri Naidu Vangapandu (Seshu): B.Tech CSE (GITAM, 8.76 CGPA), Cloud &amp; DevOps at Carivix AI, AI/ML &amp; Creative Tech.',
           skills: 'Python · Java · Docker · Kubernetes · Jenkins · Terraform · Ansible · Prometheus · Grafana · GitHub Actions · AWS · GCP · Linux · Bash · Django · MySQL · JavaScript · Gemini AI · Three.js · Rust',
           projects: '1. RetrieverAPI (Kubernetes+Terraform)<br>2. Blaze vs Bedrock (WebRTC CI/CD)<br>3. Data Agnostic Analyst (Gemini 2.0 Flash)<br>4. AutoScale-ML (Django+Docker)<br>5. Automated Linux Server Config (Ansible+Bash)<br>6. California Housing MLOps<br>7. Fraud Detection (92% RF)',
-          experience: 'Carivix AI (Jan–Oct 2026): Cloud &amp; DevOps Engineer (GitHub Actions, GCP, Prometheus/Grafana, 45% faster deploys, 50% lower MTTR). mthree (Mar–Sep 2025): SRE/DevOps Intern &amp; AI/ML Trainee.',
+          experience: 'Carivix AI (Jan to Oct 2026): Cloud &amp; DevOps Engineer (GitHub Actions, GCP, Prometheus/Grafana, 45% faster deploys, 50% lower MTTR). mthree (Mar to Sep 2025): SRE/DevOps Intern &amp; AI/ML Trainee.',
           resume: 'Resume PDF → <a href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">Open Google Drive resume</a>',
           contact: 'Email: <span class="text-sky-300">seshuvangapandu@gmail.com</span> · Phone: <span class="text-sky-300">+91 94932 63062</span> · GitHub: <span class="text-sky-300">@Seshadri724</span>'
         };

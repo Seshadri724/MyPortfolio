@@ -1,4 +1,4 @@
-# Seshadri Naidu Vangapandu — Portfolio
+# Seshadri Naidu Vangapandu: Portfolio
 
 Fast, text-first portfolio for Cloud / DevOps / SRE roles, plus the original interactive 3D studio as a side door.
 

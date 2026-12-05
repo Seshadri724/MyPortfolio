@@ -8,7 +8,7 @@ Fast, text-first portfolio for Cloud / DevOps / SRE roles, plus the original int
 | --- | --- |
 | `index.html` | Recruiter-first page. Static HTML + inline CSS, no JavaScript, no Three.js. |
 | `studio.html` | Interactive 3D studio (Three.js r128 via CDN). Linked as "Interactive studio". |
-| `Seshadri_Naidu_Vangapandu_Resume.pdf` | Local resume PDF used by every resume link. |
+| `Seshadri_Naidu_Vangapandu_Resume.pdf` | Local backup copy of resume PDF (resume links point to Google Drive). |
 | `.github/workflows/portfolio.yml` | HTML validation, link check, Lighthouse CI, GitHub Pages deploy. |
 | `lighthouserc.json` | Lighthouse thresholds (95+ across performance, accessibility, best practices, SEO). |
 

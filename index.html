@@ -1,1295 +1,458 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seshadri Naidu Vangapandu | Cloud &amp; DevOps Engineer</title>
-  <meta name="description" content="Early-career Cloud and DevOps Engineer based in Visakhapatnam, India, open to remote roles. CI/CD pipelines, Kubernetes environments, and Prometheus/Grafana monitoring.">
-  <meta property="og:title" content="Seshadri Naidu Vangapandu | Cloud &amp; DevOps Engineer">
-  <meta property="og:description" content="Cloud and DevOps Engineer: CI/CD pipelines, Kubernetes environments, Terraform, and Prometheus/Grafana monitoring.">
-  <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0B0F14;
-      --surface: #121821;
-      --surface-hover: #161E29;
-      --border: #1E2733;
-      --border-hover: #314054;
-      --text: #E6EDF3;
-      --text-secondary: #8B98A9;
-      --accent: #3DDC97;
-      --accent-ink: #07130D;
-      --accent-dim: rgba(61, 220, 151, 0.12);
-      --amber: #F5B942;
-      --amber-bg: rgba(245, 185, 66, 0.12);
-      --amber-border: rgba(245, 185, 66, 0.45);
-      --grid-dot: rgba(139, 152, 169, 0.14);
-      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --radius: 10px;
-      --max-w: 1060px;
-    }
-
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #F6F8FA;
-        --surface: #FFFFFF;
-        --surface-hover: #F9FAFB;
-        --border: #D0D7DE;
-        --border-hover: #8C959F;
-        --text: #0F172A;
-        --text-secondary: #475569;
-        --accent: #0B7A4B;
-        --accent-ink: #FFFFFF;
-        --accent-dim: rgba(11, 122, 75, 0.10);
-        --amber: #9A5B00;
-        --amber-bg: #FEF3C7;
-        --amber-border: #D97706;
-        --grid-dot: rgba(15, 23, 42, 0.08);
-      }
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background-color: var(--bg);
-      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    a:hover {
-      text-decoration-thickness: 2px;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 8px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      padding: 8px 14px;
-      border-radius: var(--radius);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      z-index: 100;
-    }
-
-    .skip-link:focus {
-      left: 16px;
-    }
-
-    .wrap {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-    }
-
-    /* Sticky Nav */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background-color: var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 68px;
-      flex-wrap: wrap;
-      padding: 10px 0;
-    }
-
-    .brand {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: -0.01em;
-    }
-
-    .brand:hover {
-      text-decoration: underline;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-      text-decoration: underline;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 11px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      flex: none;
-      animation: pulse 2.2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(61, 220, 151, 0.55);
-      }
-      50% {
-        box-shadow: 0 0 0 5px rgba(61, 220, 151, 0);
-      }
-    }
-
-    .nav-toggle {
-      display: none;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 6px 12px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .btn-primary,
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 18px;
-      border-radius: var(--radius);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      border: 1px solid var(--accent);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      text-decoration: none;
-    }
-
-    .btn-outline {
-      background-color: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-      text-decoration: none;
-    }
-
-    .nav-links .btn-outline {
-      padding: 6px 14px;
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Sections & Console Paths */
-    main {
-      padding-bottom: 96px;
-    }
-
-    .section {
-      padding-top: 96px;
-    }
-
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-
-    .js-ready .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-
-    .js-ready .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .section-path {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 28px;
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .prompt-marker {
-      color: var(--accent);
-    }
-
-    /* Hero */
-    .hero {
-      padding-top: 64px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-      gap: 36px;
-      align-items: center;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(38px, 6vw, 68px);
-      line-height: 1.02;
-      letter-spacing: -0.035em;
-      font-weight: 700;
-    }
-
-    .hero-copy {
-      margin: 20px 0 0;
-      max-width: 58ch;
-      color: var(--text-secondary);
-      font-size: 17px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .hero-meta {
-      margin: 28px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-
-    .hero-meta li {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .hero-meta li + li::before {
-      content: "·";
-      color: var(--text-secondary);
-    }
-
-    .hero-meta a {
-      color: var(--text-secondary);
-      overflow-wrap: anywhere;
-    }
-
-    .hero-meta a:hover {
-      color: var(--accent);
-    }
-
-    /* Hero Terminal */
-    .terminal-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .terminal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .terminal-dots {
-      display: inline-flex;
-      gap: 6px;
-    }
-
-    .terminal-dots span {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: 1px solid var(--border-hover);
-    }
-
-    .terminal-body {
-      padding: 18px 18px 20px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.75;
-      min-height: 184px;
-    }
-
-    .term-row {
-      margin: 0 0 10px;
-    }
-
-    .term-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .term-cmd {
-      color: var(--accent);
-    }
-
-    .term-out {
-      color: var(--text);
-      display: block;
-      padding-left: 14px;
-      overflow-wrap: anywhere;
-    }
-
-    .term-cursor {
-      display: inline-block;
-      width: 7px;
-      height: 14px;
-      background: var(--accent);
-      vertical-align: text-bottom;
-      margin-left: 4px;
-      animation: blink 1s step-end infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    /* Cards & Surface Hover */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: var(--border-hover);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    /* Flagship Project */
-    .flagship {
-      padding: 28px;
-    }
-
-    .flagship-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .flagship-title {
-      margin: 0;
-      font-size: clamp(24px, 3vw, 30px);
-      letter-spacing: -0.02em;
-      font-weight: 700;
-    }
-
-    .badge-label {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent);
-      background: var(--accent-dim);
-      padding: 3px 9px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-    }
-
-    .project-desc {
-      margin: 0;
-      color: var(--text-secondary);
-      max-width: 72ch;
-    }
-
-    .arch-wrap {
-      margin-top: 24px;
-      padding: 16px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-    }
-
-    .arch-svg {
-      display: block;
-      width: 100%;
-      min-width: 660px;
-      height: auto;
-    }
-
-    .amber-note {
-      margin: 18px 0 0;
-      padding: 10px 14px;
-      border-radius: var(--radius);
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      color: var(--amber);
-      font-family: var(--font-mono);
-      font-size: 13px;
-    }
-
-    .placeholder {
-      font-family: var(--font-mono);
-      font-size: 0.9em;
-      color: var(--amber);
-      background: var(--amber-bg);
-      border: 1px dashed var(--amber-border);
-      border-radius: 6px;
-      padding: 1px 6px;
-    }
-
-    .tags {
-      list-style: none;
-      margin: 18px 0 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tags li {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 4px 10px;
-    }
-
-    .card-foot {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-    }
-
-    /* Asymmetric Project Cards below Flagship */
-    .secondary-projects {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    .card-wide {
-      grid-column: 1 / -1;
-    }
-
-    .card h3 {
-      margin: 0 0 10px;
-      font-size: 19px;
-      letter-spacing: -0.015em;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--text-secondary);
-      font-size: 15px;
-    }
-
-    .card-link {
-      display: inline-block;
-      margin-top: 16px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    /* CI Pipeline Strip */
-    .pipeline-strip {
-      margin: 18px 0 4px;
-      padding: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      list-style: none;
-    }
-
-    .pipe-stage {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text);
-    }
-
-    .pipe-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex: none;
-    }
-
-    .pipe-arrow {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    /* Experience Timeline */
-    .timeline {
-      position: relative;
-      padding-left: 28px;
-      border-left: 1px solid var(--accent);
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .timeline-item {
-      position: relative;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -34px;
-      top: 8px;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg);
-    }
-
-    .role-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px 16px;
-    }
-
-    .role-head h3 {
-      margin: 0;
-      font-size: 20px;
-    }
-
-    .role-dates {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .role-sub {
-      margin: 4px 0 0;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-secondary);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .role-bullets {
-      margin: 14px 0 0;
-      padding-left: 18px;
-      max-width: 68ch;
-      color: var(--text);
-    }
-
-    .role-bullets li {
-      margin-top: 8px;
-      font-size: 15.5px;
-    }
-
-    /* Skills Status Table */
-    .skills-table {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .skill-col {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .skill-col-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .skill-items {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-    }
-
-    .skill-items li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .dot-daily,
-    .dot-working,
-    .dot-learning {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex: none;
-    }
-
-    .dot-daily { background: var(--accent); }
-    .dot-working { background: var(--text-secondary); }
-    .dot-learning { background: var(--amber); }
-
-    /* Education */
-    .edu-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-    }
-
-    .edu-main {
-      margin: 0;
-      font-weight: 600;
-      font-size: 16px;
-    }
-
-    .edu-certs {
-      margin: 8px 0 0;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    /* Contact */
-    .contact-panel {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .contact-panel p {
-      margin: 0;
-      font-size: 17px;
-      color: var(--text);
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    /* Footer */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-
-    .footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .footer-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .ci-badge {
-      display: block;
-      height: 20px;
-      width: auto;
-    }
-
-    /* Responsive */
-    @media (max-width: 860px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .skills-table {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .nav-toggle {
-        display: inline-flex;
-      }
-
-      .nav-links {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 12px 0 4px;
-        border-top: 1px solid var(--border);
-      }
-
-      .nav-links.is-open {
-        display: flex;
-      }
-
-      .secondary-projects {
-        grid-template-columns: 1fr;
-      }
-
-      .section {
-        padding-top: 64px;
-      }
-
-      .hero {
-        padding-top: 40px;
-      }
-
-      .flagship {
-        padding: 20px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .pulse-dot,
-      .term-cursor {
-        animation: none;
-      }
-      .reveal,
-      .js-ready .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      .card,
-      .btn-primary,
-      .btn-outline {
-        transition: none;
-      }
-      .card:hover,
-      .btn-primary:hover,
-      .btn-outline:hover {
-        transform: none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seshadri Naidu Vangapandu | Cloud &amp; DevOps Engineer / SRE</title>
+<meta name="description" content="Cloud and DevOps engineer with production experience in CI/CD, Kubernetes, Terraform, GCP, and Prometheus/Grafana observability.">
+<meta name="theme-color" content="#1f3864">
+<meta property="og:title" content="Seshadri Naidu Vangapandu | Cloud &amp; DevOps Engineer / SRE">
+<meta property="og:description" content="Kubernetes, Terraform, AWS/GCP, CI/CD, and Prometheus/Grafana observability.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3864'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='800' text-anchor='middle' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f5f1;
+    --paper:#fffefa;
+    --ink:#15171b;
+    --muted:#5b6068;
+    --line:#d8d5cc;
+    --navy:#1f3864;
+    --navy-soft:#e8edf6;
+    --green:#0d6b52;
+    --green-soft:#e3f0eb;
+    --amber:#8a5a00;
+    --radius:10px;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:ui-serif,Georgia,"Times New Roman",serif;
+    --max:1120px;
+    --pad:clamp(18px,4vw,40px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  img{max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:99}
+  .skip:focus{left:8px}
+  :focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+
+  /* header */
+  .site-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+  .mark span{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .nav{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font-size:13.5px}
+  .nav a{color:var(--muted);text-decoration:none;padding:6px 0;white-space:nowrap}
+  .nav a:hover{color:var(--ink);text-decoration:underline}
+  .nav .cta{background:var(--navy);color:#fff;padding:9px 14px;border-radius:7px;font-weight:600}
+  .nav .cta:hover{text-decoration:none;opacity:.92}
+  .nav .studio{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em}
+  .studio-short{display:none}
+  @media (max-width:760px){
+    .nav a:not(.cta):not(.studio){display:none}
+    .site-head .wrap{min-height:58px}
+  }
+
+  /* hero */
+  .hero{padding:clamp(46px,7vw,86px) 0 clamp(30px,4vw,48px)}
+  .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px}
+  .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--green);background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 22%,transparent);padding:5px 9px;border-radius:999px}
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 16%,transparent)}
+  .eyebrow .loc{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.03em}
+  h1{
+    margin:0;max-width:19ch;font-family:var(--serif);font-weight:500;
+    font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;
+  }
+  h1 em{font-style:normal;color:var(--navy)}
+  .role{
+    margin:26px 0 0;max-width:70ch;font-size:clamp(15px,1.6vw,18px);
+    color:var(--muted);line-height:1.55;
+  }
+  .role strong{color:var(--ink);font-weight:650}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 17px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--paper)}
+  .btn:hover{text-decoration:none;border-color:var(--ink)}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{opacity:.9}
+  .btn svg{width:15px;height:15px;flex:none}
+
+  /* proof strip */
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:clamp(34px,5vw,54px)}
+  .proof div{background:var(--paper);padding:20px 22px}
+  .proof b{display:block;font-family:var(--serif);font-size:clamp(27px,3.4vw,38px);line-height:1;letter-spacing:-.03em;color:var(--navy)}
+  .proof span{display:block;margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--muted);max-width:24ch}
+  @media (max-width:640px){.proof{grid-template-columns:1fr}.proof div{display:grid;grid-template-columns:84px 1fr;align-items:baseline;gap:12px}.proof span{margin-top:0}}
+
+  /* sections */
+  section{padding:clamp(38px,6vw,70px) 0;border-top:1px solid var(--line)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:30px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+  h2{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:6px 0 0}
+  .section-head p{margin:0;max-width:36ch;font-size:13.5px;color:var(--muted);text-align:right}
+  .tight-22{margin-bottom:22px}.tight-18{margin-bottom:18px}
+  @media (max-width:640px){.section-head{display:block}.section-head p{text-align:left;margin-top:10px}}
+
+  /* selected work */
+  .work{display:grid;gap:16px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,30px)}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+  .card h3{margin:0;font-size:clamp(19px,2.2vw,24px);letter-spacing:-.015em;line-height:1.2}
+  .card .kind{display:block;margin-top:5px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--navy)}
+  .tag{flex:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px;white-space:nowrap}
+  .card p{margin:16px 0 0;color:#33373d;font-size:14.5px;line-height:1.62;max-width:78ch}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;list-style:none;padding:0}
+  .stack li{font-family:var(--mono);font-size:11px;color:#3d434b;background:#efeee9;border-radius:5px;padding:3px 7px}
+  .card-foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13px}
+  .card-foot .outcome{color:var(--muted)}
+  .card-foot a{font-weight:600;white-space:nowrap}
+  .also{margin-top:18px;font-size:13.5px;color:var(--muted)}
+  .also strong{color:var(--ink)}
+
+  /* experience */
+  .jobs{display:grid;gap:0}
+  .job{display:grid;grid-template-columns:190px 1fr;gap:clamp(18px,4vw,46px);padding:26px 0;border-top:1px solid var(--line)}
+  .job:first-child{border-top:0;padding-top:0}
+  .job:last-child{padding-bottom:0}
+  .job .when{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em;padding-top:3px}
+  .job h3{margin:0;font-size:19px;letter-spacing:-.01em}
+  .job .where{margin:3px 0 0;font-size:13.5px;color:var(--navy);font-weight:600}
+  .job ul{margin:14px 0 0;padding-left:18px;color:#33373d;font-size:14.5px}
+  .job li{margin:7px 0;padding-left:2px}
+  .job li::marker{color:var(--navy)}
+  @media (max-width:640px){.job{grid-template-columns:1fr;gap:8px}.job .when{order:2;padding-top:10px}}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 34px}
+  .skill{border-top:1px solid var(--line);padding-top:12px}
+  .skill dt{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin-bottom:6px}
+  .skill dd{margin:0;font-size:14px;color:#33373d;line-height:1.6}
+  @media (max-width:700px){.skills{grid-template-columns:1fr}}
+
+  /* education + writing */
+  .two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px)}
+  .edu h3{margin:0;font-size:17px}
+  .edu p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+  .edu .cgpa{color:var(--ink);font-weight:600}
+  .certs{margin:18px 0 0;padding:0;list-style:none;font-size:13.5px;color:#33373d}
+  .certs li{padding:6px 0;border-top:1px solid var(--line)}
+  .writing p{margin:0;color:#33373d;font-size:14.5px}
+  .writing .links{margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+  @media (max-width:700px){.two-col{grid-template-columns:1fr}}
+
+  /* contact */
+  .contact{border-top:1px solid var(--line);background:var(--ink);color:#f4f2ec;padding:clamp(44px,7vw,80px) 0}
+  .contact .kicker{color:#a8adb6}
+  .contact h2{color:#fff;max-width:18ch}
+  .contact p{color:#b9bdc4;max-width:56ch;margin:16px 0 0}
+  .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin-top:30px;max-width:760px}
+  .contact-grid a{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f4f2ec;text-decoration:none;border-top:1px solid #3a3d43;padding:13px 0;font-size:14px}
+  .contact-grid a span{font-family:var(--mono);font-size:11px;color:#a8adb6;letter-spacing:.05em;text-transform:uppercase}
+  .contact-grid a:hover{color:#fff;border-color:#8b9098}
+  @media (max-width:560px){.contact-grid{grid-template-columns:1fr}}
+
+  /* footer */
+  .site-foot{padding:22px 0;background:var(--ink);color:#8f949c;font-size:12px;border-top:1px solid #2c2f34}
+  .site-foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .badge{height:20px;width:auto;vertical-align:middle;filter:grayscale(1) brightness(1.9)}
+  .site-foot a{color:#c7cacf}
+  .foot-links{display:flex;flex-wrap:wrap;gap:16px}
+
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media print{
+    .site-head,.hero-actions,.contact,.site-foot,.badge{display:none!important}
+    body{background:#fff;color:#000}
+    section{padding:18px 0;break-inside:avoid}
+    .card,.proof{border-color:#bbb;box-shadow:none}
+  }
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand" href="#main">Seshadri Naidu Vangapandu</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="#top">Seshadri Naidu Vangapandu <span>Cloud / DevOps / SRE</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="studio" href="studio.html"><span class="studio-full">Interactive studio</span><span class="studio-short">Studio</span></a>
+      <a class="cta" href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
 
-      <div class="nav-right">
-        <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span>Open to roles</span>
-        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">menu</button>
-      </div>
-
-      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <a class="btn-outline" href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
-      </nav>
+<main id="main">
+  <div class="hero wrap" id="top">
+    <div class="eyebrow">
+      <span class="status">Open to Cloud, DevOps &amp; SRE roles</span>
+      <span class="loc">Visakhapatnam, India · Remote-friendly</span>
     </div>
-  </header>
+    <h1>Cloud infrastructure, CI/CD, and <em>reliable systems.</em></h1>
+    <p class="role">
+      <strong>Cloud &amp; DevOps Engineer:</strong> Kubernetes, Terraform, AWS, GCP, CI/CD, and observability.
+      Production experience automating deployments, running ML and NLP workloads on GCP, and building
+      Prometheus and Grafana monitoring that reduced MTTR by 50%.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download resume
+      </a>
+      <a class="btn" href="mailto:seshuvangapandu@gmail.com">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        seshuvangapandu@gmail.com
+      </a>
+    </div>
 
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid">
+    <div class="proof" role="group" aria-label="Selected outcomes">
+      <div><b>45%</b><span>faster deployments from GitHub Actions and Docker CI/CD pipelines</span></div>
+      <div><b>50%</b><span>lower MTTR with Prometheus and Grafana monitoring and alerting</span></div>
+      <div><b>5</b><span>services deployed on Kubernetes with probes, Terraform and dashboards</span></div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
         <div>
-          <h1 id="hero-title">Cloud &amp; DevOps Engineer.</h1>
-          <p class="hero-copy">
-            I build CI/CD pipelines, Kubernetes environments, and monitoring. At Carivix AI I automated deployments and set up observability for ML and NLP workloads on GCP.
+          <p class="kicker">Selected work</p>
+          <h2>Projects</h2>
+        </div>
+        <p>Four builds across Kubernetes, CI/CD, ML inference, and Linux server automation.</p>
+      </div>
+
+      <div class="work">
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h3>RetrieverAPI</h3>
+              <span class="kind">Kubernetes observability platform</span>
+            </div>
+            <a class="tag" href="https://github.com/Seshadri724/RetrieverAPI-Production-style-RAG-platform-on-Kubernetes" target="_blank" rel="noopener">Flagship · Repo</a>
+          </div>
+          <p>
+            A five-service Python retrieval platform running on a local <code>kind</code> Kubernetes cluster.
+            Docker images, health and readiness probes, and Terraform modules define the environment.
+            Prometheus scrapes every service every 15 seconds; Grafana dashboards track service health,
+            latency, and LLM metrics. Local Ollama (Qwen2.5:3B) serves live inference through a Jenkins
+            build, deploy, and smoke-check pipeline.
           </p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="#projects">View projects</a>
-            <a class="btn-outline" href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
-          </div>
-          <ul class="hero-meta">
-            <li>Visakhapatnam, India</li>
-            <li><a href="mailto:seshuvangapandu@gmail.com">seshuvangapandu@gmail.com</a></li>
-            <li><a href="https://github.com/Seshadri724" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/seshadri-naidu-vangapandu" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <ul class="stack">
+            <li>Kubernetes</li><li>Terraform</li><li>Jenkins</li><li>Prometheus</li><li>Grafana</li><li>Ollama</li>
           </ul>
-        </div>
-
-        <aside class="terminal-card" aria-label="Profile console summary">
-          <div class="terminal-head">
-            <span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span>ops-console</span>
+          <div class="card-foot">
+            <span class="outcome">Probes · dashboards · one-command local deploy</span>
+            <a href="https://github.com/Seshadri724/RetrieverAPI-Production-style-RAG-platform-on-Kubernetes" target="_blank" rel="noopener">View code</a>
           </div>
-          <div class="terminal-body" id="heroTerminal" aria-live="polite">
-            <p class="term-row"><span class="term-cmd">$ whoami</span><span class="term-out" data-text="seshadri / cloud &amp; devops engineer">seshadri / cloud &amp; devops engineer</span></p>
-            <p class="term-row"><span class="term-cmd">$ stack</span><span class="term-out" data-text="kubernetes, terraform, github-actions, prometheus, grafana">kubernetes, terraform, github-actions, prometheus, grafana</span></p>
-            <p class="term-row"><span class="term-cmd">$ status</span><span class="term-out" data-text="open to remote roles">open to remote roles<span class="term-cursor" aria-hidden="true"></span></span></p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="projects" class="section reveal" aria-labelledby="projects-path">
-      <h2 id="projects-path" class="section-path"><span class="prompt-marker" aria-hidden="true">&gt;</span> ~/projects</h2>
-
-      <article class="card flagship" aria-labelledby="retriever-title">
-        <div class="flagship-head">
-          <h3 id="retriever-title" class="flagship-title">RetrieverAPI</h3>
-          <span class="badge-label">Flagship · local kind cluster</span>
-        </div>
-        <p class="project-desc">
-          Five-service Python retrieval platform on a local kind Kubernetes cluster. Docker images, health and readiness probes, and Terraform modules define the environment. Prometheus scrapes every service every 15 seconds; Grafana dashboards track service health, latency, and LLM metrics. Local Ollama (Qwen2.5:3B) serves inference through a Jenkins build, deploy, and smoke-check pipeline.
-        </p>
-
-        <div class="arch-wrap">
-          <svg class="arch-svg" viewBox="0 0 840 300" role="img" aria-labelledby="archTitle archDesc" xmlns="http://www.w3.org/2000/svg">
-            <title id="archTitle">RetrieverAPI Architecture Diagram</title>
-            <desc id="archDesc">Client sends requests to five Python services running in a kind cluster defined by Terraform modules and deployed via a Jenkins pipeline. The services call local Ollama (Qwen2.5:3B) for inference, Prometheus scrapes metrics every 15 seconds, and Grafana visualizes service health, latency, and LLM metrics.</desc>
-            <defs>
-              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
-              </marker>
-              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-secondary)" />
-              </marker>
-            </defs>
-
-            <!-- Client -->
-            <rect x="270" y="14" width="120" height="42" rx="8" fill="var(--surface)" stroke="var(--border-hover)" stroke-width="1.2" />
-            <text x="330" y="39" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12">Client</text>
-
-            <!-- Jenkins Pipeline -->
-            <rect x="16" y="108" width="176" height="74" rx="8" fill="var(--surface)" stroke="var(--border-hover)" stroke-width="1.2" />
-            <text x="104" y="136" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Jenkins Pipeline</text>
-            <text x="104" y="156" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10.5">build / deploy /</text>
-            <text x="104" y="170" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10.5">smoke check</text>
-
-            <!-- Terraform -->
-            <rect x="16" y="206" width="176" height="64" rx="8" fill="var(--surface)" stroke="var(--border-hover)" stroke-width="1.2" />
-            <text x="104" y="233" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Terraform</text>
-            <text x="104" y="253" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10.5">defines environment</text>
-
-            <!-- kind Cluster Container -->
-            <rect x="224" y="78" width="388" height="206" rx="10" fill="var(--surface)" stroke="var(--border-hover)" stroke-width="1.2" stroke-dasharray="5 4" />
-            <text x="240" y="99" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11">kind Kubernetes cluster</text>
-
-            <!-- 5 Python Services -->
-            <rect x="244" y="114" width="178" height="66" rx="8" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.2" />
-            <text x="333" y="139" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">5 Python Services</text>
-            <text x="333" y="157" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10.5">Docker + health &amp;</text>
-            <text x="333" y="170" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10.5">readiness probes</text>
-
-            <!-- Ollama -->
-            <rect x="244" y="208" width="178" height="58" rx="8" fill="var(--bg)" stroke="var(--border-hover)" stroke-width="1.2" />
-            <text x="333" y="233" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Ollama (Qwen2.5:3B)</text>
-            <text x="333" y="251" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10.5">local LLM inference</text>
-
-            <!-- Prometheus -->
-            <rect x="458" y="114" width="136" height="66" rx="8" fill="var(--bg)" stroke="var(--border-hover)" stroke-width="1.2" />
-            <text x="526" y="141" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Prometheus</text>
-            <text x="526" y="160" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10.5">scrapes every 15s</text>
-
-            <!-- Grafana -->
-            <rect x="652" y="106" width="170" height="82" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2" />
-            <text x="737" y="133" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Grafana</text>
-            <text x="737" y="153" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10.5">service health,</text>
-            <text x="737" y="168" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10.5">latency &amp; LLM metrics</text>
-
-            <!-- Arrows -->
-            <!-- Client -> 5 Python Services -->
-            <line x1="330" y1="56" x2="330" y2="110" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arrow-green)" />
-            <!-- Jenkins -> Cluster / Services -->
-            <line x1="192" y1="145" x2="240" y2="145" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#arrow-muted)" />
-            <!-- Terraform -> Cluster -->
-            <line x1="192" y1="238" x2="220" y2="238" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-muted)" />
-            <!-- Services <-> Ollama -->
-            <line x1="333" y1="180" x2="333" y2="204" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arrow-green)" />
-            <!-- Services -> Prometheus -->
-            <line x1="422" y1="147" x2="454" y2="147" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arrow-green)" />
-            <!-- Prometheus -> Grafana -->
-            <line x1="594" y1="147" x2="648" y2="147" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arrow-green)" />
-          </svg>
-        </div>
-
-        <p class="amber-note">
-          Runs locally on kind. <span class="placeholder">[Cloud deployment: add when done]</span>
-        </p>
-
-        <div class="card-foot">
-          <ul class="tags" aria-label="RetrieverAPI stack">
-            <li>Kubernetes</li>
-            <li>Terraform</li>
-            <li>Jenkins</li>
-            <li>Prometheus</li>
-            <li>Grafana</li>
-            <li>Ollama</li>
-          </ul>
-          <a href="https://github.com/Seshadri724/RetrieverAPI-Production-style-RAG-platform-on-Kubernetes" target="_blank" rel="noopener noreferrer">View RetrieverAPI repository</a>
-        </div>
-      </article>
-
-      <div class="secondary-projects">
-        <article class="card">
-          <h3>Automated Linux Server Configuration</h3>
-          <p>Ansible roles (common, user_config, security) plus a Bash bootstrap for Ubuntu. Non-root sudo user, SSH key-only auth, UFW rules, security updates, verification checks.</p>
-          <ul class="tags" aria-label="Automated Linux Server Configuration tags">
-            <li>Ansible</li>
-            <li>Bash</li>
-            <li>Ubuntu</li>
-            <li>UFW</li>
-            <li>SSH</li>
-          </ul>
-          <a class="card-link" href="https://github.com/Seshadri724/Automated-Linux-Server-Configuration" target="_blank" rel="noopener noreferrer">View Automated Linux Server Configuration repository</a>
         </article>
 
         <article class="card">
-          <h3>AutoScale-ML</h3>
-          <p>Django and MySQL inference platform orchestrated with Docker Compose, with a live Chart.js dashboard and Grafana monitoring.</p>
-          <ul class="tags" aria-label="AutoScale-ML tags">
-            <li>Django</li>
-            <li>MySQL</li>
-            <li>Docker Compose</li>
-            <li>Chart.js</li>
-            <li>Grafana</li>
+          <div class="card-top">
+            <div>
+              <h3>Blaze vs Bedrock</h3>
+              <span class="kind">WebRTC game · CI/CD</span>
+            </div>
+            <a class="tag" href="https://github.com/Seshadri724/Goooooooal" target="_blank" rel="noopener">Public repo</a>
+          </div>
+          <p>
+            1v1 online gameplay over WebRTC streaming with a Node.js WebSocket relay. GitHub Actions runs
+            automated tests, dependency audits, Docker builds, Trivy scans, and smoke tests. Deployment is
+            CI-gated with versioned health checks, Prometheus metrics, and WebSocket safeguards.
+          </p>
+          <ul class="stack">
+            <li>WebRTC</li><li>Node.js</li><li>Docker</li><li>GitHub Actions</li><li>Trivy</li><li>Prometheus</li>
           </ul>
-          <a class="card-link" href="https://github.com/Seshadri724/AutoScale-ML" target="_blank" rel="noopener noreferrer">View AutoScale-ML repository</a>
+          <div class="card-foot">
+            <span class="outcome">Scanned builds · smoke tests · gated releases</span>
+            <a href="https://github.com/Seshadri724/Goooooooal" target="_blank" rel="noopener">View code</a>
+          </div>
         </article>
 
-        <article class="card card-wide">
-          <h3>Blaze vs Bedrock</h3>
-          <p>1v1 WebRTC game. GitHub Actions runs tests, dependency audits, Docker builds, Trivy scans, and smoke tests before gated deploys.</p>
-          <ul class="pipeline-strip" aria-label="Blaze vs Bedrock CI pipeline stages">
-            <li class="pipe-stage"><span class="pipe-dot" aria-hidden="true"></span>test</li>
-            <li class="pipe-arrow" aria-hidden="true">-&gt;</li>
-            <li class="pipe-stage"><span class="pipe-dot" aria-hidden="true"></span>audit</li>
-            <li class="pipe-arrow" aria-hidden="true">-&gt;</li>
-            <li class="pipe-stage"><span class="pipe-dot" aria-hidden="true"></span>docker build</li>
-            <li class="pipe-arrow" aria-hidden="true">-&gt;</li>
-            <li class="pipe-stage"><span class="pipe-dot" aria-hidden="true"></span>trivy scan</li>
-            <li class="pipe-arrow" aria-hidden="true">-&gt;</li>
-            <li class="pipe-stage"><span class="pipe-dot" aria-hidden="true"></span>smoke test</li>
-            <li class="pipe-arrow" aria-hidden="true">-&gt;</li>
-            <li class="pipe-stage"><span class="pipe-dot" aria-hidden="true"></span>gated deploy</li>
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h3>AutoScale-ML</h3>
+              <span class="kind">Containerized ML inference</span>
+            </div>
+            <a class="tag" href="https://github.com/Seshadri724/AutoScale-ML" target="_blank" rel="noopener">Public repo</a>
+          </div>
+          <p>
+            A Django and MySQL inference platform orchestrated with Docker Compose, cutting environment setup
+            time by 80%. A live Chart.js dashboard tracks requests per second, latency percentiles, and error
+            rates, backed by Grafana monitoring.
+          </p>
+          <ul class="stack">
+            <li>Django</li><li>MySQL</li><li>Docker Compose</li><li>Grafana</li><li>Chart.js</li>
           </ul>
-          <a class="card-link" href="https://github.com/Seshadri724/Goooooooal" target="_blank" rel="noopener noreferrer">View Blaze vs Bedrock repository</a>
+          <div class="card-foot">
+            <span class="outcome">80% faster environment setup</span>
+            <a href="https://github.com/Seshadri724/AutoScale-ML" target="_blank" rel="noopener">View code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h3>Automated Linux Server Configuration</h3>
+              <span class="kind">Infrastructure as Code · Linux hardening</span>
+            </div>
+            <a class="tag" href="https://github.com/Seshadri724/Automated-Linux-Server-Configuration" target="_blank" rel="noopener">Public repo</a>
+          </div>
+          <p>
+            Provisioning and hardening toolkit for Ubuntu servers with both modular Ansible roles
+            (<code>common</code>, <code>user_config</code>, <code>security</code>) and a standalone Bash
+            bootstrap script. Automates non-root <code>sudo</code> user setup, SSH key-only hardening, UFW
+            firewall rules, security updates, and post-setup verification checks.
+          </p>
+          <ul class="stack">
+            <li>Ansible</li><li>Bash</li><li>Ubuntu Linux</li><li>UFW</li><li>SSH Hardening</li>
+          </ul>
+          <div class="card-foot">
+            <span class="outcome">Idempotent roles · UFW &amp; SSH checks · under 2 min setup</span>
+            <a href="https://github.com/Seshadri724/Automated-Linux-Server-Configuration" target="_blank" rel="noopener">View code</a>
+          </div>
         </article>
       </div>
-    </section>
 
-    <section id="experience" class="section reveal" aria-labelledby="experience-path">
-      <h2 id="experience-path" class="section-path"><span class="prompt-marker" aria-hidden="true">&gt;</span> ~/experience</h2>
-      <div class="timeline">
-        <article class="timeline-item">
-          <div class="role-head">
+      <p class="also">
+        Also building <strong>ATS Resume Tracker</strong>, a Gemini-powered resume analysis product with
+        10+ active users, and <strong>Data-Agnostic-Agent</strong>, a Gemini 2.0 Flash analysis platform.
+        <a href="https://github.com/Seshadri724" target="_blank" rel="noopener">More on GitHub</a>.
+      </p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Experience</p>
+          <h2>Work history</h2>
+        </div>
+        <p>Cloud and DevOps engineering at Carivix AI, and SRE/DevOps training at mthree.</p>
+      </div>
+
+      <div class="jobs">
+        <article class="job">
+          <div class="when">Jan 2026 to Oct 2026</div>
+          <div>
             <h3>Cloud &amp; DevOps Engineer</h3>
-            <span class="role-dates">Jan 2026 to Oct 2026</span>
+            <p class="where">Carivix AI</p>
+            <ul>
+              <li>Built GitHub Actions and Docker CI/CD pipelines, cutting deployment time by 45% and removing manual deployment errors.</li>
+              <li>Deployed ML and full-stack NLP applications on Google Cloud Platform (GCP) for scalable, consistent production releases.</li>
+              <li>Implemented Prometheus and Grafana monitoring and alerting, reducing MTTR for critical incidents by 50%.</li>
+              <li>Designed CI/CD pipelines and GCP cloud architecture across multiple projects.</li>
+            </ul>
           </div>
-          <p class="role-sub">
-            <span>Carivix AI</span>
-            <span>·</span>
-            <span class="placeholder">[full-time / contract / intern]</span>
-          </p>
-          <ul class="role-bullets">
-            <li>Replaced manual deployments with GitHub Actions and Docker pipelines, cutting deployment time by <span class="placeholder">[45%]</span> (from <span class="placeholder">[X]</span> to <span class="placeholder">[Y]</span> minutes).</li>
-            <li>Deployed ML and NLP applications on Google Cloud Platform for consistent releases.</li>
-            <li>Built Prometheus and Grafana monitoring and alerting, reducing MTTR for critical incidents by <span class="placeholder">[50%]</span> (from <span class="placeholder">[X]</span> to <span class="placeholder">[Y]</span>).</li>
-          </ul>
         </article>
 
-        <article class="timeline-item">
-          <div class="role-head">
+        <article class="job">
+          <div class="when">Mar 2025 to Sep 2025</div>
+          <div>
             <h3>SRE / DevOps Intern</h3>
-            <span class="role-dates">Mar 2025 to Sep 2025</span>
+            <p class="where">mthree</p>
+            <ul>
+              <li>Completed 40+ hours of hands-on Linux system administration and CI/CD training with Jenkins and Docker.</li>
+              <li>Automated common operational tasks with Bash, reducing manual work by 40%.</li>
+              <li>Set up Prometheus and Grafana for real-time monitoring and identified 3+ performance anomalies in test scenarios.</li>
+              <li>Integrated external APIs, improving system interoperability and response times by 20%.</li>
+            </ul>
           </div>
-          <p class="role-sub">
-            <span>mthree</span>
-            <span>·</span>
-            <span>Internship</span>
-          </p>
-          <ul class="role-bullets">
-            <li>Automated routine operational tasks with Bash, reducing manual work by <span class="placeholder">[40%]</span>.</li>
-            <li>Set up Prometheus and Grafana and identified performance anomalies in test scenarios.</li>
-          </ul>
         </article>
-      </div>
-    </section>
-
-    <section id="skills" class="section reveal" aria-labelledby="skills-path">
-      <h2 id="skills-path" class="section-path"><span class="prompt-marker" aria-hidden="true">&gt;</span> ~/skills</h2>
-      <div class="skills-table">
-        <div class="skill-col">
-          <div class="skill-col-head"><span>Daily</span><span class="dot-daily" aria-hidden="true"></span></div>
-          <ul class="skill-items">
-            <li><span class="dot-daily" aria-hidden="true"></span>Linux</li>
-            <li><span class="dot-daily" aria-hidden="true"></span>Docker</li>
-            <li><span class="dot-daily" aria-hidden="true"></span>GitHub Actions</li>
-            <li><span class="dot-daily" aria-hidden="true"></span>Prometheus</li>
-            <li><span class="dot-daily" aria-hidden="true"></span>Grafana</li>
-            <li><span class="dot-daily" aria-hidden="true"></span>Bash</li>
-            <li><span class="dot-daily" aria-hidden="true"></span>Git</li>
-            <li><span class="dot-daily" aria-hidden="true"></span>Python</li>
-          </ul>
-        </div>
-
-        <div class="skill-col">
-          <div class="skill-col-head"><span>Working</span><span class="dot-working" aria-hidden="true"></span></div>
-          <ul class="skill-items">
-            <li><span class="dot-working" aria-hidden="true"></span>Kubernetes</li>
-            <li><span class="dot-working" aria-hidden="true"></span>Terraform</li>
-            <li><span class="dot-working" aria-hidden="true"></span>Ansible</li>
-            <li><span class="dot-working" aria-hidden="true"></span>Jenkins</li>
-            <li><span class="dot-working" aria-hidden="true"></span>GCP</li>
-            <li><span class="dot-working" aria-hidden="true"></span>Trivy</li>
-          </ul>
-        </div>
-
-        <div class="skill-col">
-          <div class="skill-col-head"><span>Learning</span><span class="dot-learning" aria-hidden="true"></span></div>
-          <ul class="skill-items">
-            <li><span class="dot-learning" aria-hidden="true"></span><span class="placeholder">[edit to match reality, e.g. AWS, Helm, Argo CD]</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="education" class="section reveal" aria-labelledby="education-path">
-      <h2 id="education-path" class="section-path"><span class="prompt-marker" aria-hidden="true">&gt;</span> ~/education</h2>
-      <div class="edu-block">
-        <p class="edu-main">B.Tech in Computer Science and Engineering, GITAM University, 2020 to 2024, CGPA 8.76/10.</p>
-        <p class="edu-certs">Certificates: IBM Applied DevOps Engineering, Cisco Networking Basics, Python for Data Science, AI &amp; Development (IBM).</p>
-      </div>
-    </section>
-
-    <section id="contact" class="section reveal" aria-labelledby="contact-path">
-      <h2 id="contact-path" class="section-path"><span class="prompt-marker" aria-hidden="true">&gt;</span> ~/contact</h2>
-      <div class="card contact-panel">
-        <p>Open to Cloud and DevOps roles. Email is the best way to reach me.</p>
-        <div class="contact-actions">
-          <a class="btn-primary" href="mailto:seshuvangapandu@gmail.com">Email seshuvangapandu@gmail.com</a>
-          <a href="https://www.linkedin.com/in/seshadri-naidu-vangapandu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/Seshadri724" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>&copy; 2026 Seshadri Naidu Vangapandu</span>
-      <div class="footer-right">
-        <a href="https://seshadri724.github.io/MyPortfolio/studio.html" target="_blank" rel="noopener noreferrer">Interactive studio (experiment)</a>
-        <a href="https://github.com/Seshadri724/MyPortfolio/actions/workflows/portfolio.yml" target="_blank" rel="noopener noreferrer" aria-label="Portfolio CI workflow status">
-          <img class="ci-badge" src="https://github.com/Seshadri724/MyPortfolio/actions/workflows/portfolio.yml/badge.svg" alt="Portfolio CI workflow status" width="118" height="20">
-        </a>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    (function () {
-      document.documentElement.classList.add('js-ready');
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Skills</p>
+          <h2>Technical Skills</h2>
+        </div>
+        <p>Tools and technologies across cloud infrastructure, CI/CD, observability, and backend development.</p>
+      </div>
 
-      var toggle = document.getElementById('navToggle');
-      var nav = document.getElementById('primaryNav');
-      if (toggle && nav) {
-        var setOpen = function (open) {
-          nav.classList.toggle('is-open', open);
-          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        };
-        toggle.addEventListener('click', function () {
-          setOpen(!nav.classList.contains('is-open'));
-        });
-        nav.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () { setOpen(false); });
-        });
-        document.addEventListener('keydown', function (event) {
-          if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-            setOpen(false);
-            toggle.focus();
-          }
-        });
-      }
+      <dl class="skills">
+        <div class="skill"><dt>Cloud &amp; infrastructure</dt><dd>AWS, GCP, Terraform, Ansible, Linux</dd></div>
+        <div class="skill"><dt>Containers &amp; orchestration</dt><dd>Docker, Docker Compose, Kubernetes (kind), health/readiness probes</dd></div>
+        <div class="skill"><dt>CI/CD &amp; automation</dt><dd>GitHub Actions, Jenkins, Bash, Git, GitHub, Trivy</dd></div>
+        <div class="skill"><dt>Observability</dt><dd>Prometheus, Grafana, dashboards, alerting, MTTR reduction</dd></div>
+        <div class="skill"><dt>Languages &amp; data</dt><dd>Python, Java, MySQL, JavaScript, HTML/CSS</dd></div>
+        <div class="skill"><dt>Practices</dt><dd>Infrastructure as code, monitoring, incident response, root-cause analysis</dd></div>
+      </dl>
+    </div>
+  </section>
 
-      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  <section id="education">
+    <div class="wrap two-col">
+      <div class="edu">
+        <p class="kicker">Education &amp; certifications</p>
+        <h2 class="tight-22">Education</h2>
+        <h3>B.Tech in Computer Science and Engineering</h3>
+        <p>GITAM University, Visakhapatnam (Sep 2020 to May 2024)</p>
+        <p class="cgpa">CGPA 8.76 / 10</p>
+        <ul class="certs">
+          <li>IBM Applied DevOps Engineering (IBM)</li>
+          <li>Networking Basics (Cisco Networking Academy)</li>
+          <li>Database Management Essentials (University of Colorado, Coursera)</li>
+          <li>Python for Data Science, AI &amp; Development (IBM, Coursera)</li>
+        </ul>
+      </div>
 
-      var reveals = document.querySelectorAll('.reveal');
-      if (reducedMotion || !('IntersectionObserver' in window)) {
-        reveals.forEach(function (el) { el.classList.add('is-visible'); });
-      } else {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-        reveals.forEach(function (el) { observer.observe(el); });
-      }
+      <div class="writing" id="writing">
+        <p class="kicker">Links</p>
+        <h2 class="tight-18">Repositories &amp; Updates</h2>
+        <p>
+          Source code, setup documentation, and project updates across my recent engineering builds.
+        </p>
+        <div class="links">
+          <a href="https://github.com/Seshadri724/AutoScale-ML" target="_blank" rel="noopener">AutoScale-ML · Docker, metrics, dashboards →</a>
+          <a href="https://github.com/Seshadri724/Data-Agnostic-Agent" target="_blank" rel="noopener">Data-Agnostic-Agent · Gemini analysis pipeline →</a>
+          <a href="https://www.linkedin.com/in/seshadri-naidu-vangapandu" target="_blank" rel="noopener">Short posts on LinkedIn →</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      var term = document.getElementById('heroTerminal');
-      if (term && !reducedMotion) {
-        var outputs = Array.prototype.slice.call(term.querySelectorAll('.term-out'));
-        var texts = outputs.map(function (el) { return el.getAttribute('data-text') || ''; });
-        outputs.forEach(function (el) { el.textContent = ''; });
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2>Get in touch</h2>
+      <p>
+        I'm open to Cloud, DevOps, and SRE roles. Reach out by email, phone, or LinkedIn and I'll reply soon.
+      </p>
+      <div class="contact-grid">
+        <a href="mailto:seshuvangapandu@gmail.com"><span>Email</span>seshuvangapandu@gmail.com</a>
+        <a href="tel:+919493263062"><span>Phone</span>+91&nbsp;94932&nbsp;63062</a>
+        <a href="https://www.linkedin.com/in/seshadri-naidu-vangapandu" target="_blank" rel="noopener"><span>LinkedIn</span>seshadri-naidu-vangapandu</a>
+        <a href="https://github.com/Seshadri724" target="_blank" rel="noopener"><span>GitHub</span>github.com/Seshadri724</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-        var rowIdx = 0;
-        var charIdx = 0;
-        function typeNext() {
-          if (rowIdx >= outputs.length) return;
-          var target = outputs[rowIdx];
-          var full = texts[rowIdx];
-          charIdx += 1;
-          target.textContent = full.slice(0, charIdx);
-          if (charIdx < full.length) {
-            setTimeout(typeNext, 20);
-          } else {
-            if (rowIdx === outputs.length - 1) {
-              var cursor = document.createElement('span');
-              cursor.className = 'term-cursor';
-              cursor.setAttribute('aria-hidden', 'true');
-              target.appendChild(cursor);
-            }
-            rowIdx += 1;
-            charIdx = 0;
-            if (rowIdx < outputs.length) setTimeout(typeNext, 160);
-          }
-        }
-        setTimeout(typeNext, 180);
-      }
-    })();
-  </script>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Seshadri Naidu Vangapandu</span>
+    <span class="foot-links">
+      <a href="https://github.com/Seshadri724/MyPortfolio/actions/workflows/portfolio.yml" target="_blank" rel="noopener" aria-label="GitHub Actions workflow status">
+        <img class="badge" src="https://github.com/Seshadri724/MyPortfolio/actions/workflows/portfolio.yml/badge.svg" alt="Portfolio CI status" loading="lazy" width="120" height="20">
+      </a>
+      <a href="studio.html">Interactive studio</a>
+      <a href="https://drive.google.com/file/d/140srukWybne9p73WofPS0RyXO-465bLt/view?usp=sharing" target="_blank" rel="noopener">Resume PDF</a>
+    </span>
+  </div>
+</footer>
 </body>
 </html>
